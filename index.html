@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anano Kutchava is a computer science undergraduate and automation engineer building applied AI, machine learning, and data systems.">
+    <meta name="theme-color" content="#fff8e0">
+    <meta name="p:domain_verify" content="e986eca5cbb8f305ec2d77c9e4eea1bc">
+    <title>Anano Kutchava | AI &amp; Automation Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="icon" type="image/x-icon" href="imgs/favicon.ico">
+    <script src="https://kit.fontawesome.com/83b5d24ef8.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <nav class="navbar" id="myNavbar" aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#stack">Stack</a>
+            <a href="anano_kutchava_cv.pdf" download="anano_kutchava_cv.pdf">CV</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="site-shell">
+        <section id="home" class="hero-section">
+            <div class="hero-copy reveal">
+                <div class="name-row">
+                    <img src="imgs/me.png" alt="Portrait of Anano Kutchava">
+                    <h1>xranano<span>.</span></h1>
+                </div>
+
+                <div class="code-card" aria-label="Profile summary">
+                    <p><span class="kw">const</span> <span class="var">me</span> = {</p>
+                    <p class="indent"><span>role</span>: "CS undergrad -> AI engineer",</p>
+                    <p class="indent"><span>focus</span>: ["deep learning", "agents", "automation"],</p>
+                    <p class="indent"><span>based</span>: "Tbilisi, Georgia",</p>
+                    <p class="indent"><span>status</span>: "open to AI engineering jobs"</p>
+                    <p>};</p>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="primary-button" href="#projects"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> ls ./projects</a>
+                    <a class="secondary-button" href="#contact">cat ./contact.txt</a>
+                </div>
+            </div>
+
+            <aside class="activity-panel reveal" aria-label="Current work log">
+                <div class="panel-top">
+                    <span>$ git log --oneline</span>
+                    <strong>synced</strong>
+                </div>
+                <div class="heatmap" aria-hidden="true"></div>
+                <div class="log-list">
+                    <p><code>a3f1b2c</code><span>meama</span> multi-agent operations layer</p>
+                    <p><code>9c4e7a1</code><span>dashboard</span> forecasting + simulation</p>
+                    <p><code>2b8f3d5</code><span>spellcheck</span> Georgian seq2seq inference</p>
+                    <p><code>ee0a7f9</code><span>agents</span> orchestration patterns</p>
+                </div>
+                <div class="panel-bottom">
+                    <span>Tbilisi · UTC+4</span>
+                    <strong>AI Engineer</strong>
+                </div>
+            </aside>
+        </section>
+
+        <section class="metrics-strip reveal" aria-label="Portfolio highlights">
+            <div><strong>25+</strong><span>AI agents designed for business workflows</span></div>
+            <div><strong>80K+</strong><span>users supported through segmentation logic</span></div>
+            <div><strong>100%</strong><span>national scholarship + state scholarship</span></div>
+        </section>
+
+        <section id="projects" class="section-block">
+            <div class="section-kicker">// ./projects - selected</div>
+            <div class="section-heading">
+                <h2>Shipped<span>.</span></h2>
+                <a class="inline-link" href="projects.html">View all projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="project-list">
+                <article class="project-row reveal">
+                    <div class="project-index">01<span>NLP</span></div>
+                    <div>
+                        <div class="project-title-line"><h3>Georgian Word Spellchecker</h3><span>Machine Learning</span></div>
+                        <p>Low-resource Georgian spellchecker using a seq2seq encoder-decoder model, synthetic data generation, and custom inference.</p>
+                    </div>
+                    <div class="project-stack">Python<br>TensorFlow<br>Keras</div>
+                    <div class="project-metric"><strong>Seq2Seq</strong><span>word correction</span></div>
+                </article>
+
+                <article class="project-row reveal">
+                    <div class="project-index">02<span>DL</span></div>
+                    <div>
+                        <div class="project-title-line"><h3>Image Captioning with Deep Learning</h3><span>Machine Learning</span></div>
+                        <p>End-to-end visual captioning system with CNN feature extraction and LSTM-based natural language generation.</p>
+                    </div>
+                    <div class="project-stack">Python<br>CNN<br>LSTM</div>
+                    <div class="project-metric"><strong>Image -> text</strong><span>full pipeline</span></div>
+                </article>
+
+                <article class="project-row reveal">
+                    <div class="project-index">03<span>AI</span></div>
+                    <div>
+                        <div class="project-title-line"><h3>Multi-Agent AutoML Team</h3><span>AI Integration</span></div>
+                        <p>Multi-agent system where specialized LLM agents collaborate to automate the end-to-end machine learning workflow, from problem framing to model selection.</p>
+                    </div>
+                    <div class="project-stack">Python<br>LLM Agents<br>AutoML</div>
+                    <div class="project-metric"><strong>Multi-agent</strong><span>ML automation</span></div>
+                </article>
+
+                <article class="project-row reveal">
+                    <div class="project-index">04<span>ML</span></div>
+                    <div>
+                        <div class="project-title-line"><h3>Code Plagiarism Detection Experiment</h3><span>Machine Learning</span></div>
+                        <p>Experimental study on detecting source code plagiarism using similarity analysis and machine learning techniques across code datasets.</p>
+                    </div>
+                    <div class="project-stack">Python<br>ML<br>Code Similarity</div>
+                    <div class="project-metric"><strong>Similarity</strong><span>plagiarism detection</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="split-section">
+            <div class="terminal-card reveal">
+                <div class="terminal-caption">$ cat ~/profile.toml</div>
+                <h2>About<span>.</span></h2>
+                <div class="toml-block">
+                    <p>[education]</p>
+                    <span class="toml-title">Kutaisi International University — B.Sc. Computer Science</span>
+                    <span class="toml-desc">2023 – 2027 · 100% National & State Scholarship · top 100 in national exams · University Stipend recipient</span>
+                    <span class="toml-desc">Student Tutor — Computer Architecture &amp; Computer Architecture Lab</span>
+                    <p>[experience]</p>
+                    <span class="toml-title">Meama — AI Engineer <span class="toml-date">03.2026 – Present</span></span>
+                    <span class="toml-desc">Designing multi-agent AI orchestration across CRM, marketing, supply chain, and finance workflows.</span>
+                    <span class="toml-title">HelpDesk — Database &amp; Front-End Support Intern <span class="toml-date">2020</span></span>
+                    <p>[activities]</p>
+                    <span class="toml-desc">MTA Certificate · Mziuri C++ and full-stack coursework · GDG member</span>
+                </div>
+            </div>
+
+            <div id="stack" class="now-card reveal">
+                <div class="section-kicker">// stack.toml</div>
+                <h2>Stack<span>.</span></h2>
+                <div class="stack-group">
+                    <h3>AI / ML</h3>
+                    <p>PyTorch, TensorFlow, Keras, scikit-learn, neural networks, multi-task learning, Seq2Seq, NLP, CNN-RNN architectures, model evaluation, experiment design, and applied deep learning.</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Agentic AI</h3>
+                    <p>AI agents, multi-agent orchestration, tool use, prompt engineering, workflow automation, retrieval-aware systems, evaluation loops, and API-based AI integrations.</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Data</h3>
+                    <p>SQL, PostgreSQL, MySQL, Pandas, NumPy, feature engineering, ETL pipelines, KPI monitoring, dashboard logic.</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Build</h3>
+                    <p>Python, JavaScript, C++, PHP, Streamlit, Airflow, Kaggle, Git, API integrations.</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Languages</h3>
+                    <p>Georgian native, English fluent.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-card reveal">
+            <div class="section-kicker">$ ./say-hi --from=you</div>
+            <h2>Let's build<span>.</span></h2>
+            <div class="contact-grid">
+                <a href="mailto:ananokuchava@gmail.com"><span>Email</span>ananokuchava@gmail.com</a>
+                <a href="https://wa.me/995577080777" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>+995 577 080 777</a>
+                <a href="https://github.com/xranano" target="_blank" rel="noopener noreferrer"><span>GitHub</span>@xranano</a>
+                <a href="https://www.linkedin.com/in/anano-kutchava-261483290/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>anano-kutchava</a>
+            </div>
+            <footer>
+                <span>// © anano kutchava - tbilisi, ge</span>
+                <span>portfolio v3.0</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
