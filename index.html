@@ -1,213 +1,367 @@
-<!DOCTYPE html>
-<html lang="en" class="light">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Anano Kutchava is a forward-deployed engineer who embeds with operations teams and ships the production systems that replace manual, spreadsheet-driven work.">
-    <meta name="theme-color" content="#fff8e0">
-    <meta name="p:domain_verify" content="e986eca5cbb8f305ec2d77c9e4eea1bc">
-    <title>Anano Kutchava | Forward-Deployed Engineer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="responsive.css">
-    <link rel="icon" type="image/x-icon" href="imgs/favicon.ico">
-    <script src="https://kit.fontawesome.com/83b5d24ef8.js" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anano Kutchava — Forward Deployed Engineer</title>
+<meta name="description" content="Anano Kutchava, Forward Deployed Engineer at Meama. I build the LLM systems companies run their daily operations on, and research what makes them reliable.">
+<meta name="theme-color" content="#E7E7EA">
+<meta name="p:domain_verify" content="e986eca5cbb8f305ec2d77c9e4eea1bc">
+<meta property="og:title" content="Anano Kutchava — Forward Deployed Engineer">
+<meta property="og:description" content="I build the LLM systems companies run their daily operations on, and research what makes them reliable.">
+<meta property="og:image" content="imgs/me.png">
+<link rel="icon" type="image/x-icon" href="imgs/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-
 <body>
-    <div class="bg-blobs" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-    <div class="grain" aria-hidden="true"></div>
+<main class="stage" id="stage" tabindex="0" aria-roledescription="slideshow">
 
-    <nav class="navbar" id="myNavbar" aria-label="Primary navigation">
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#projects">Work</a>
-            <a href="#stack">Stack</a>
-            <a href="anano_kutchava_cv.pdf" download="anano_kutchava_cv.pdf">CV</a>
-            <a href="#contact">Contact</a>
-        </div>
+<!-- 0 · HOME -->
+<div class="scene" data-state="active" data-hash="top">
+<section class="card home" aria-label="Home">
+ <div class="home-grid">
+
+  <div class="rv home-left" style="--d:0">
+    <nav class="vnav" aria-label="Sections">
+      <a href="#contact" data-go="contact">Contact</a>
+      <a href="#experience" data-go="experience">Experience</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#work" data-go="work">Work</a>
     </nav>
 
-    <main class="site-shell">
-        <section id="home" class="hero-section">
-            <div class="hero-copy reveal">
-                <div class="name-row">
-                    <img src="imgs/me.png" alt="Portrait of Anano Kutchava">
-                    <h1>xranano<span>.</span></h1>
-                </div>
+    <div class="lcol">
+      <div class="ltab">
+        <div class="ltab-label">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#141414" stroke-width="1.6"><path d="M8 1.5 10 6l4.5 2-4.5 2L8 14.5 6 10 1.5 8 6 6z"/></svg>
+          About me
+        </div>
+        <div class="ltab-ear"></div>
+      </div>
+      <div class="lcard">
+        <div class="orbit avatar"><img src="imgs/me.png" alt="Portrait of Anano Kutchava" width="200" height="200"></div>
+        <div class="lcard-intro">
+          <small>I'M <span class="aka">aka xranano</span></small>
+          <h1 class="display"><span class="mask"><span style="--d:1">Anano</span></span><span class="mask"><span style="--d:2">Kutchava</span></span></h1>
+          <p><span class="t-long">Forward Deployed Engineer at Meama. I build the LLM systems companies run their daily operations on, and research what makes them reliable.</span><span class="t-short">Forward Deployed Engineer at Meama. I build LLM systems that run daily operations.</span></p>
+        </div>
+        <div class="lcard-foot">
+          <div class="lbtns">
+            <a href="anano_kutchava_cv.pdf" target="_blank" rel="noopener">CV</a>
+            <a href="https://www.linkedin.com/in/anano-kutchava-261483290/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:ananokutchava@gmail.com">Email</a>
+          </div>
+          <svg role="img" aria-label="Forward deployed, Tbilisi" width="108" height="108" viewBox="0 0 110 110" style="flex:none">
+            <circle cx="55" cy="55" r="53" fill="#141414"/>
+            <defs><path id="ring" d="M55,55 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+            <g class="spin"><text font-family="Inter, sans-serif" font-size="8.2" font-weight="700" letter-spacing="2.2" fill="#F6F6F7"><textPath href="#ring">FORWARD DEPLOYED · TBILISI · GMT+4 ·</textPath></text></g>
+            <circle cx="55" cy="55" r="15" fill="#5F63C0"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
 
-                <div class="code-card" aria-label="Profile summary">
-                    <p><span class="kw">const</span> <span class="var">me</span> = {</p>
-                    <p class="indent"><span>role</span>: "forward-deployed engineer",</p>
-                    <p class="indent"><span>work</span>: ["ops discovery", "automation", "agents"],</p>
-                    <p class="indent"><span>based</span>: "Tbilisi (GMT+4)",</p>
-                    <p class="indent"><span>status</span>: "open to forward-deployed roles"</p>
-                    <p>};</p>
-                </div>
+  <div class="home-right">
+    <div class="hero-row">
+      <h2 class="hero-title"><span class="mask"><span style="--d:1">Forward</span></span><span class="mask"><span style="--d:2" class="accent">Deployed</span></span></h2>
+      <span class="rv hero-arrow" aria-hidden="true" style="--d:3"></span>
+    </div>
 
-                <div class="hero-actions">
-                    <a class="primary-button" href="#projects"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> ls ./shipped</a>
-                    <a class="secondary-button" href="#contact">cat ./contact.txt</a>
-                </div>
+    <div class="row">
+      <a class="rv feature" href="#work" data-go="work" style="--d:2">
+        <div class="feature-top">
+          <span class="pill">FEATURED · CADNS</span>
+          <span aria-hidden="true" style="width:12px;height:12px;border-top:2px solid #F6F6F7;border-right:2px solid #F6F6F7"></span>
+        </div>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="feature-foot">
+          <p><span class="t-long">One workspace where Meama's employees and AI agents work on the same company data, with human approval for anything consequential.</span><span class="t-short">One workspace for Meama's people and AI agents.</span></p>
+          <span class="go"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="2"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+        </div>
+      </a>
+      <div class="tile-stack">
+        <div class="rv tile tile-mint" style="--d:3">
+          <span class="corner" aria-hidden="true"></span>
+          <span class="stat-num">15</span>
+          <span class="stat-label">Departments mapped</span>
+        </div>
+        <div class="rv tile tile-violet" style="--d:4">
+          <span class="corner" aria-hidden="true"></span>
+          <span class="stat-num">220K+</span>
+          <span class="stat-label">Orders processed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <a class="rv tile tile-gh" href="https://github.com/xranano" target="_blank" rel="noopener" style="--d:5">
+        <span class="corner" aria-hidden="true"></span>
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        <span>GitHub · @xranano</span>
+      </a>
+      <div class="rv tile tile-split" style="--d:6">
+        <div class="tile-split-l">
+          <div class="orbit ring" aria-hidden="true" style="width:104px;height:104px;border:1.5px solid #FFB85C">
+            <div class="ring" style="width:70px;height:70px;border:1.5px solid #A7DCD6">
+              <div style="width:34px;height:34px;border-radius:50%;background:#F2A9F2"></div>
             </div>
+          </div>
+        </div>
+        <div class="tile-split-r">
+          <span class="corner" aria-hidden="true"></span>
+          <span class="stat-num" style="font-size:56px">Top 10%</span>
+          <span class="stat-label" style="margin-top:8px;line-height:1.4">CS class at KIU<br>Full national scholarship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+</div>
 
-            <aside class="activity-panel reveal" aria-label="Current work log">
-                <div class="panel-top">
-                    <span>$ git log --oneline</span>
-                    <strong>synced</strong>
-                </div>
-                <div class="heatmap" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <div class="log-list">
-                    <p><code>a3f1b2c</code><span>statica</span> call classification + promise tracking</p>
-                    <p><code>9c4e7a1</code><span>prmtr</span> multi-tenant agent layer</p>
-                    <p><code>2b8f3d5</code><span>gridpark</span> config-driven ops schema</p>
-                    <p><code>ee0a7f9</code><span>stock</span> stockout risk forecasting</p>
-                </div>
-                <div class="panel-bottom">
-                    <span>Tbilisi · UTC+4</span>
-                    <strong>Forward-Deployed Engineer</strong>
-                </div>
-            </aside>
-        </section>
+<!-- 1 · ABOUT -->
+<div class="scene" data-state="next" data-hash="about">
+<section class="card" aria-label="About" style="padding-top:clamp(28px,5vw,80px);padding-bottom:clamp(28px,5vw,80px)">
+ <div class="about-grid">
+  <div class="rv eyebrow" style="--d:0"><span>About</span><span>(01)</span></div>
+  <div class="about-main">
+    <p class="rv about-lede" style="--d:1"><span class="t-long">I work inside operations teams, find the work that still runs on spreadsheets, and build the AI systems that replace it. <span>My research asks why those systems fail and how to make them dependable.</span></span><span class="t-short">I build the AI systems operations teams run on. <span>My research is about making them dependable.</span></span></p>
+    <div class="stats">
+      <div class="rv" style="--d:4"><b>220K+</b><span><span class="t-long">orders processed by systems I built</span><span class="t-short">orders processed</span></span></div>
+      <div class="rv" style="--d:5"><b>15</b><span><span class="t-long">departments mapped to find what to automate</span><span class="t-short">departments mapped</span></span></div>
+      <div class="rv" style="--d:6"><b>4</b><span><span class="t-long">enterprise clients running PRMTR</span><span class="t-short">PRMTR enterprise clients</span></span></div>
+      <div class="rv" style="--d:7"><b>Top 10%</b><span><span class="t-long">ranked 16th of 167 in Computer Science at KIU</span><span class="t-short">16th of 167 at KIU</span></span></div>
+    </div>
+  </div>
+ </div>
+</section>
+</div>
 
-        <section class="metrics-strip reveal" aria-label="Portfolio highlights">
-            <div><strong>6 systems</strong><span>in production</span></div>
-            <div><strong>3 orgs</strong><span>Meama, PRMTR, ARCI</span></div>
-            <div><strong>One owner</strong><span>discovery to deploy</span></div>
-        </section>
+<!-- 2–6 · WORK -->
+<div class="scene" data-state="next" data-hash="work" data-label="CADNS">
+<section class="card" aria-label="Selected work 01: CADNS">
+  <div class="rv eyebrow" style="--d:0"><span>Selected work</span><span>(01 / 05)</span></div>
+  <div class="work-body">
+    <div class="rv work-visual" style="--d:1">
+      <video autoplay muted loop playsinline preload="metadata" poster="videos/cadns.jpg" aria-hidden="true">
+        <source src="videos/cadns.webm" type="video/webm">
+        <source src="videos/cadns.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="work-copy">
+      <span class="mask bignum" aria-hidden="true" style="color:#B8650A"><span style="--d:1">01</span></span>
+      <h2 class="mask display"><span style="--d:2">CADNS</span></h2>
+      <span class="rv work-org" style="--d:4">Meama · Company operating system</span>
+      <p class="rv" style="--d:5"><span class="t-long">A shared workspace where Meama's employees and AI agents work on the same company data. Underneath is one data foundation: a warehouse, a metrics layer and access control. On top, people ask for work in a chat, and agents act with the permissions of the person who asked. Consequential actions wait for human approval. I mapped workflows across 15 departments to decide what to build first. In development.</span><span class="t-short">One workspace where employees and AI agents share company data. Agents act with the asker's permissions; big actions need human approval. In development.</span></p>
+      <!-- TODO: add stack line once confirmed: <span class="rv work-stack" style="--d:6">…</span> -->
+    </div>
+  </div>
+</section>
+</div>
 
-        <section id="projects" class="section-block">
-            <div class="section-kicker">// ./shipped - production systems</div>
-            <div class="section-heading">
-                <h2>Shipped<span>.</span></h2>
-                <a class="inline-link" href="projects.html">View all work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
+<div class="scene" data-state="next" data-label="Statica">
+<section class="card" aria-label="Selected work 02: Statica">
+  <div class="rv eyebrow" style="--d:0"><span>Selected work</span><span>(02 / 05)</span></div>
+  <div class="work-body">
+    <div class="rv work-visual" style="--d:1">
+      <video autoplay muted loop playsinline preload="metadata" poster="videos/statica.jpg" aria-hidden="true">
+        <source src="videos/statica.webm" type="video/webm">
+        <source src="videos/statica.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="work-copy">
+      <span class="mask bignum" aria-hidden="true" style="color:#141414"><span style="--d:1">02</span></span>
+      <h2 class="mask display"><span style="--d:2">Statica</span></h2>
+      <span class="rv work-org" style="--d:4">Meama · Call-centre intelligence</span>
+      <p class="rv" style="--d:5"><span class="t-long">Transcribes and classifies calls to Meama's call centre, pulls the exact customer quotes behind each classification, and tracks every commitment made to a customer by owner, deadline and completion. Unclear cases go to a person, and their decisions improve the next classification.</span><span class="t-short">Classifies call-centre calls, quotes the evidence, and tracks every promise to a customer until it's kept.</span></p>
+      <span class="rv work-stack" style="--d:6">Python · LLM APIs · Speech-to-text · PostgreSQL</span>
+    </div>
+  </div>
+</section>
+</div>
 
-            <div class="project-list">
-                <article class="project-row reveal">
-                    <div class="project-index">01<span>LLM</span></div>
-                    <div>
-                        <div class="project-title-line"><h3>Statica</h3><span>Meama</span></div>
-                        <p>Classifies every call-centre call, extracts verbatim evidence, tracks promises to closure. Ambiguous cases escalate to a human.</p>
-                    </div>
-                    <div class="project-stack">Python<br>LLM APIs<br>PostgreSQL</div>
-                    <div class="project-metric"><strong>Escalate</strong><span>then learn from it</span></div>
-                </article>
+<div class="scene" data-state="next" data-label="Wilco">
+<section class="card" aria-label="Selected work 03: Wilco">
+  <div class="rv eyebrow" style="--d:0"><span>Selected work</span><span>(03 / 05)</span></div>
+  <div class="work-body">
+    <div class="rv work-visual" style="--d:1">
+      <video autoplay muted loop playsinline preload="metadata" poster="videos/wilco.jpg" aria-hidden="true">
+        <source src="videos/wilco.webm" type="video/webm">
+        <source src="videos/wilco.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="work-copy">
+      <span class="mask bignum" aria-hidden="true" style="color:#B04FB0"><span style="--d:1">03</span></span>
+      <h2 class="mask display"><span style="--d:2">Wilco</span></h2>
+      <span class="rv work-org" style="--d:4">Lead Software Engineer · EV taxi platform</span>
+      <p class="rv" style="--d:5"><span class="t-long">I lead a team of three building Wilco, an all-electric taxi platform for Tbilisi. It is three products on one backend: a rider app, a driver app and an admin panel, plus charging software for the fleet's own stations, where drivers plug in and are billed per kWh. In development.</span><span class="t-short">Leading a team of three on an all-electric taxi platform for Tbilisi: rider app, driver app, admin panel and fleet charging.</span></p>
+      <!-- TODO: add launch date / pilot size to the sentence above, and a stack line: <span class="rv work-stack" style="--d:6">…</span> -->
+    </div>
+  </div>
+</section>
+</div>
 
-                <article class="project-row reveal">
-                    <div class="project-index">02<span>AGENTS</span></div>
-                    <div>
-                        <div class="project-title-line"><h3>PRMTR</h3><span>Co-founder, CTO</span></div>
-                        <p>AI commercial intelligence platform. Shared data model and agent layer reused across client deployments.</p>
-                    </div>
-                    <div class="project-stack">Python<br>PostgreSQL<br>LLM Agents</div>
-                    <div class="project-metric"><strong>Multi-tenant</strong><span>builds turned into product</span></div>
-                </article>
+<div class="scene" data-state="next" data-label="PRMTR">
+<section class="card" aria-label="Selected work 04: PRMTR">
+  <div class="rv eyebrow" style="--d:0"><span>Selected work</span><span>(04 / 05)</span></div>
+  <div class="work-body">
+    <div class="rv work-visual" style="--d:1">
+      <video autoplay muted loop playsinline preload="metadata" poster="videos/prmtr.jpg" aria-hidden="true">
+        <source src="videos/prmtr.webm" type="video/webm">
+        <source src="videos/prmtr.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="work-copy">
+      <span class="mask bignum" aria-hidden="true" style="color:#5F63C0"><span style="--d:1">04</span></span>
+      <h2 class="mask display"><span style="--d:2">PRMTR</span></h2>
+      <span class="rv work-org" style="--d:4">Co-founder &amp; CTO · Commercial analytics</span>
+      <p class="rv" style="--d:5"><span class="t-long">AI agents investigate sales and marketing data and propose actions; a person approves each one. I designed the reliability layer: an independent verifier re-runs the SQL behind every finding, and pricing and margin rules stay in ordinary code, not in the model. Live at four enterprise clients, with 220K+ orders processed and $50K in attributed revenue in the first two weeks.</span><span class="t-short">AI agents propose commercial actions and a person approves each. A verifier re-runs the SQL behind every finding. Live at four enterprise clients.</span></p>
+      <span class="rv work-stack" style="--d:6">Python · FastAPI · PostgreSQL · LLM agents</span>
+    </div>
+  </div>
+</section>
+</div>
 
-                <article class="project-row reveal">
-                    <div class="project-index">03<span>DATA</span></div>
-                    <div>
-                        <div class="project-title-line"><h3>Grid Park</h3><span>ARCI Engineering Hub</span></div>
-                        <p>Config-driven schema for a multi-module operations platform: orders, dispatch, fleet, billing, pricing.</p>
-                    </div>
-                    <div class="project-stack">PostgreSQL<br>Supabase<br>SQL</div>
-                    <div class="project-metric"><strong>Rules as data</strong><span>not as code</span></div>
-                </article>
+<div class="scene" data-state="next" data-label="Grid Park">
+<section class="card" aria-label="Selected work 05: Grid Park">
+  <div class="rv eyebrow" style="--d:0"><span>Selected work</span><span>(05 / 05)</span></div>
+  <div class="work-body">
+    <div class="rv work-visual" style="--d:1">
+      <video autoplay muted loop playsinline preload="metadata" poster="videos/grid-park.jpg" aria-hidden="true">
+        <source src="videos/grid-park.webm" type="video/webm">
+        <source src="videos/grid-park.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="work-copy">
+      <span class="mask bignum" aria-hidden="true" style="color:#2F6F68"><span style="--d:1">05</span></span>
+      <h2 class="mask display"><span style="--d:2">Grid Park</span></h2>
+      <span class="rv work-org" style="--d:4">ARCI Engineering Hub · Operations platform</span>
+      <p class="rv" style="--d:5"><span class="t-long">I designed the database for an operations platform covering orders, dispatch, fleet, billing and pricing. Business rules are stored as data, so pricing and workflows can change without new code.</span><span class="t-short">Database for an operations platform: orders, dispatch, fleet, billing, pricing. Business rules live as data.</span></p>
+      <span class="rv work-stack" style="--d:6">PostgreSQL · Supabase · SQL</span>
+    </div>
+  </div>
+</section>
+</div>
 
-                <article class="project-row reveal">
-                    <div class="project-index">04<span>ML</span></div>
-                    <div>
-                        <div class="project-title-line"><h3>Stock Intelligence</h3><span>Meama</span></div>
-                        <p>Forecasts stockout risk and reorder timing across the product range, cutting overstock and stockouts together.</p>
-                    </div>
-                    <div class="project-stack">Python<br>Forecasting<br>AWS</div>
-                    <div class="project-metric"><strong>Both sides</strong><span>overstock and stockouts</span></div>
-                </article>
-            </div>
-        </section>
+<!-- 7 · EXPERIENCE -->
+<div class="scene" data-state="next" data-hash="experience">
+<section class="card" aria-label="Experience" style="gap:20px">
+  <div class="rv eyebrow" style="--d:0"><span>Experience</span><span>(03)</span></div>
+  <div style="margin:auto 0;display:flex;flex-direction:column">
+    <h2 class="mask display big-h"><span style="--d:1">Where I<span class="accent"> build</span></span></h2>
+    <div class="rv job" style="--d:3">
+      <span class="job-when">02.2026 — NOW</span>
+      <div class="job-body">
+        <span class="job-title">Meama <span class="accent">/ Forward Deployed Engineer</span></span>
+        <span class="job-desc"><span class="t-long">Building CADNS, a shared workspace where employees and AI agents work on company data. Agents act with the permissions of the person who asked, and consequential actions need human approval. Before that, mapped workflows across 15 departments, built Statica, and shipped an agent platform for pricing, campaigns and inventory.</span><span class="t-short">Building CADNS. Before that: Statica and an agent platform for pricing and inventory.</span></span>
+      </div>
+    </div>
+    <div class="rv job" style="--d:4">
+      <span class="job-when">10.2026 — NOW</span>
+      <div class="job-body">
+        <span class="job-title">Wilco <span class="accent">/ Lead Software Engineer</span> <span class="job-type">Part-time</span></span>
+        <span class="job-desc"><span class="t-long">Lead a team of three building an all-electric taxi platform for Tbilisi: rider app, driver app, admin panel and fleet charging.</span><span class="t-short">Leading a team of three on an EV taxi platform.</span></span>
+      </div>
+    </div>
+    <div class="rv job" style="--d:5">
+      <span class="job-when">08.2026 — NOW</span>
+      <div class="job-body">
+        <span class="job-title">ARCI Engineering Hub <span class="accent">/ AI &amp; Data Specialist</span> <span class="job-type">Project-based</span></span>
+        <span class="job-desc"><span class="t-long">Designed the data architecture for Grid Park, an operations platform.</span><span class="t-short">Data architecture for Grid Park.</span></span>
+      </div>
+    </div>
+    <div class="rv job" style="--d:6">
+      <span class="job-when">2023 — 2027</span>
+      <div class="job-body">
+        <span class="job-title">KIU <span class="accent">/ Senior Student</span></span>
+        <span class="job-desc"><span class="t-long">B.Sc. Computer Science at Kutaisi International University. Thesis on LLM coding agents with Prof. Walter Tichy; student tutor in Computer Architecture.</span><span class="t-short">B.Sc. Computer Science. Thesis with Prof. Walter Tichy.</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
 
-        <section id="about" class="split-section">
-            <div class="terminal-card reveal">
-                <div class="terminal-caption">$ cat ~/profile.toml</div>
-                <h2>About<span>.</span></h2>
-                <div class="toml-block">
-                    <p>[method]</p>
-                    <span>Embed with ops teams, find the work still running on spreadsheets and inboxes, ship the systems that replace it.</span>
-                    <span>Discovery, build and deploy are one job. I own whether it works, not whether it shipped.</span>
-                    <p>[experience]</p>
-                    <span>Meama, Forward-Deployed Engineer, 09.2025 - Present</span>
-                    <span>Discovery across commercial, sales, call-centre and warehouse teams. ERP and commerce integrations, LLM systems over calls and documents, agent orchestration for pricing and inventory decisions.</span>
-                    <span>PRMTR, Co-founder and CTO, 2025 - Present</span>
-                    <span>AI commercial intelligence platform. Shared data model and agent layer across client deployments.</span>
-                    <span>ARCI Engineering Hub, AI and Data Specialist, 08.2026 - Present</span>
-                    <p>[research]</p>
-                    <span>Thesis with Prof. Walter Tichy (KIT): why LLM agents fail to repair constraint violations mid-episode, and what lets them recover.</span>
-                    <span>Georgian word-level spellchecker, a first for Georgian. Dataset built from scratch, seq2seq trained end to end.</span>
-                    <p>[education]</p>
-                    <span>Kutaisi International University, B.Sc. Computer Science, 2023 - 2027</span>
-                    <span>100% National and State Scholarship, top 100 in national exams, University Stipend.</span>
-                    <span>Student Tutor, Computer Architecture and Lab.</span>
-                </div>
-            </div>
+<!-- 8 · RESEARCH & EDUCATION -->
+<div class="scene" data-state="next" data-hash="research">
+<section class="card" aria-label="Research and education" style="gap:20px">
+  <div class="rv eyebrow" style="--d:0"><span>Research &amp; education</span><span>(04)</span></div>
+  <div class="research-grid">
+    <div class="research-main">
+      <h2 class="mask display big-h"><span style="--d:1">Research</span></h2>
+      <div class="rv paper" style="--d:3">
+        <span class="paper-tag">Thesis · with Prof. Walter Tichy · 2026 — now</span>
+        <span class="paper-title">Where LLM coding agents break</span>
+        <span class="paper-desc"><span class="t-long">Controlled experiments comparing the productivity of LLM coding agents with human developers, and why agents fail to repair constraint violations mid-task.</span><span class="t-short">Why LLM coding agents fail to fix constraint violations mid-task.</span></span>
+      </div>
+      <div class="rv paper" style="--d:4">
+        <span class="paper-tag">Coursework project</span>
+        <span class="paper-title">Agon: LLMs in structured debate</span>
+        <span class="paper-desc"><span class="t-long">Language models debate 25 philosophical problems in front of an LLM judge. Changing the judge's persona changed who won, which shows how much evaluation design shapes results.</span><span class="t-short">Changing an LLM judge's persona changed who won the debate.</span></span>
+      </div>
+      <div class="rv paper" style="--d:5">
+        <span class="paper-tag">NLP · Low-resource language</span>
+        <span class="paper-title"><a href="https://www.kaggle.com/code/xranano/inference-geo-spellcheck" target="_blank" rel="noopener" style="text-decoration:none">Georgian spellchecker ↗</a></span>
+        <span class="paper-desc"><span class="t-long">Built a Georgian spelling-error dataset from scratch and trained a seq2seq model for word-level correction.</span><span class="t-short">Dataset built from scratch, plus a seq2seq corrector.</span></span>
+      </div>
+    </div>
+    <div class="research-side">
+      <div class="rv tile edu" style="--d:5">
+        <span class="corner" aria-hidden="true"></span>
+        <span class="edu-k">KIU · B.Sc. Computer Science · 2023–2027</span>
+        <span class="edu-v"><span class="t-long">Ranked 16th of 167 (top 10%) · Full national scholarship (top 100 nationally) · State and university stipends · Student tutor, Computer Architecture</span><span class="t-short">Top 10% of class · Full national scholarship · Student tutor</span></span>
+      </div>
+      <div class="skill-group rv" style="--d:6">
+        <span class="skill-k">AI</span>
+        <div class="skills"><span>LangGraph</span><span class="t-long">LangChain</span><span>Anthropic API</span><span>OpenAI API</span><span class="t-long">Multi-agent orchestration</span><span>RAG</span><span class="t-long">Agent evaluation</span></div>
+      </div>
+      <div class="skill-group rv" style="--d:7">
+        <span class="skill-k">Backend</span>
+        <div class="skills"><span>Python</span><span class="t-long">TypeScript</span><span>FastAPI</span><span class="t-long">SQL</span><span>PostgreSQL</span><span class="t-long">Supabase</span></div>
+      </div>
+      <div class="skill-group rv" style="--d:8">
+        <span class="skill-k">Data / ML</span>
+        <div class="skills"><span>PyTorch</span><span>scikit-learn</span><span class="t-long">XGBoost</span><span>Forecasting</span><span>AWS</span><span class="t-long">Docker</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
 
-            <div id="stack" class="now-card reveal">
-                <div class="section-kicker">// stack.toml</div>
-                <h2>Stack<span>.</span></h2>
-                <div class="stack-group">
-                    <h3>Engineering and integrations</h3>
-                    <p>Python, TypeScript, FastAPI, PostgreSQL, Supabase, REST APIs, webhooks, Shopify and ERP integrations, AWS, Docker, Git, CI/CD.</p>
-                </div>
-                <div class="stack-group">
-                    <h3>AI systems</h3>
-                    <p>LangGraph, LangChain, Anthropic and OpenAI APIs, tool use, multi-agent orchestration, RAG and vector databases, extraction and classification over unstructured data.</p>
-                </div>
-                <div class="stack-group">
-                    <h3>AI-assisted development</h3>
-                    <p>Claude Code and agentic coding tools as a core part of how I ship.</p>
-                </div>
-                <div class="stack-group">
-                    <h3>ML and data</h3>
-                    <p>PyTorch, scikit-learn, Pandas, NumPy, forecasting and demand segmentation, gradient boosting, ETL pipelines.</p>
-                </div>
-                <div class="stack-group">
-                    <h3>Languages</h3>
-                    <p>Georgian native, English fluent.</p>
-                </div>
-            </div>
-        </section>
+<!-- 9 · CONTACT -->
+<div class="scene" data-state="next" data-hash="contact">
+<section class="card contact" aria-label="Contact">
+  <div class="rv eyebrow" style="--d:0"><span>Contact</span><span>(05)</span></div>
+  <div style="display:flex;align-items:flex-start;gap:10px">
+    <h2 class="display"><span class="mask"><span style="--d:1">Let's</span></span><span class="mask"><span style="--d:2;color:#FFB85C">talk</span></span></h2>
+    <span class="rv contact-arrow" aria-hidden="true" style="--d:4"></span>
+  </div>
+  <div class="contact-foot">
+    <div class="btns">
+      <a class="rv btn btn-primary" href="mailto:ananokutchava@gmail.com" style="--d:4">Email</a>
+      <a class="rv btn" href="https://www.linkedin.com/in/anano-kutchava-261483290/" target="_blank" rel="noopener" style="--d:5">LinkedIn</a>
+      <a class="rv btn" href="https://github.com/xranano" target="_blank" rel="noopener" style="--d:6">GitHub</a>
+      <a class="rv btn" href="anano_kutchava_cv.pdf" download style="--d:7">Download CV (PDF)</a>
+      <a class="rv btn" href="anano_kutchava_academic_cv.pdf" download style="--d:8">Academic CV (PDF)</a>
+    </div>
+    <small class="rv" style="--d:9">© 2026 Anano Kutchava (xranano) · Tbilisi, GMT+4</small>
+  </div>
+</section>
+</div>
 
-        <section id="contact" class="contact-card reveal">
-            <div class="section-kicker">$ ./say-hi --from=you</div>
-            <h2>Let's build<span>.</span></h2>
-            <div class="contact-grid">
-                <a href="mailto:ananokutchava@gmail.com"><span>Email</span>ananokutchava@gmail.com</a>
-                <a href="https://wa.me/995577080777" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>+995 577 080 777</a>
-                <a href="https://github.com/xranano" target="_blank" rel="noopener noreferrer"><span>GitHub</span>@xranano</a>
-                <a href="https://www.linkedin.com/in/anano-kutchava-261483290/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>anano-kutchava</a>
-            </div>
-            <footer>
-                <span>// © anano kutchava - tbilisi, ge</span>
-                <span>portfolio v3.1</span>
-            </footer>
-        </section>
-    </main>
+<!-- HUD -->
+<div class="progress" aria-hidden="true"><div id="prog"></div></div>
+<nav class="rail" aria-label="Section navigation">
+  <span class="railnum" id="railnum">01</span>
+  <span id="dots" style="display:contents"></span>
+  <button class="railnext" id="railnext" type="button" aria-label="Next section">
+    <span class="nudge" style="display:flex"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span>
+  </button>
+</nav>
 
-    <script src="script.js"></script>
+</main>
 </body>
 </html>
