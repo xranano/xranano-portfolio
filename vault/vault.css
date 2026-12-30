@@ -55,8 +55,8 @@ textarea { resize: vertical; }
 .reading #id-view > :not(#id-page):not(#id-message.error) { display: none; }
 .reading #id-view:not([hidden]) { display: flex; flex-direction: column; }
 .reading #id-message.error { margin: 0; padding: 8px clamp(16px, 4vw, 48px); }
-.reading #id-page { flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; }
-#id-page { display: block; width: 100%; height: 75dvh; border: 1px solid #C6C6CC; border-radius: 12px; background: #fff; }
+#id-page { display: none; }
+.reading #id-page { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
 .list { list-style: none; margin: 12px 0 16px; padding: 0; }
 .list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #C6C6CC; padding: 6px 0; }
 .item { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }

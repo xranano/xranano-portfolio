@@ -161,6 +161,7 @@
 
   // Fills the window with the uploaded page unless its files are being edited.
   function layoutIdPage() {
+    $('view-id').hidden = $('id-page').hidden;
     document.body.classList.toggle('reading', unlocked && onIdPage() && !editingFiles() && !$('id-page').hidden);
     document.title = unlocked && onIdPage() ? 'ID information' : 'Vault — Anano Kutchava';
   }
@@ -210,6 +211,10 @@
       for (const s of doc.querySelectorAll('style')) s.textContent = fill(s.textContent);
       for (const el of doc.querySelectorAll('[style]')) el.setAttribute('style', fill(el.getAttribute('style')));
       if (!unlocked || shownId !== version) return;
+      // Drops the browser's default white margin. It comes first, so the page's own CSS still wins.
+      const reset = doc.createElement('style');
+      reset.textContent = 'body { margin: 0 }';
+      doc.head.prepend(reset);
       setIdPage('<!doctype html>' + doc.documentElement.outerHTML);
       if (missing.size) say(`The HTML uses images that are not here yet: ${[...missing].join(', ')}`, true);
     } catch (e) {
