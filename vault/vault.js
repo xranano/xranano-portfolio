@@ -55,9 +55,12 @@
     await request('register-verify', { response, name: deviceName() });
   }
 
+  const onIdPage = () => location.hash === '#id-information';
   const say = (text, isError = false) => {
-    $('message').textContent = text;
-    $('message').className = isError ? 'error' : 'muted';
+    for (const id of ['message', 'id-message']) {
+      $(id).textContent = text;
+      $(id).className = isError ? 'error' : 'muted';
+    }
   };
 
   const date = (ms) => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -91,16 +94,21 @@
     try { await action(); } catch (e) { say(explain(e), true); } finally { button.disabled = false; }
   }
 
+  const fileRow = (i) => {
+    const remove = ['Delete', () => removeItem(i), i.title];
+    return i.ready
+      ? row(i.title, `File, ${size(i.size)}, ${date(i.updatedAt)}`, null, [['Download', () => download(i), i.title], remove])
+      : row(i.title, 'Upload did not finish', null, [remove]);
+  };
+
   function renderItems() {
     const q = $('search').value.trim().toLowerCase();
     const shown = items
-      .filter((i) => `${i.title}\n${i.body || ''}`.toLowerCase().includes(q))
+      .filter((i) => i.folder !== 'id' && `${i.title}\n${i.body || ''}`.toLowerCase().includes(q))
       .sort((a, b) => b.updatedAt - a.updatedAt);
     $('items').replaceChildren(...shown.map((i) => {
-      const remove = ['Delete', () => removeItem(i), i.title];
-      if (i.kind === 'note') return row(i.title, `Note, ${date(i.updatedAt)}`, () => edit(i), [remove]);
-      if (!i.ready) return row(i.title, 'Upload did not finish', null, [remove]);
-      return row(i.title, `File, ${size(i.size)}, ${date(i.updatedAt)}`, null, [['Download', () => download(i), i.title], remove]);
+      if (i.kind !== 'note') return fileRow(i);
+      return row(i.title, `Note, ${date(i.updatedAt)}`, () => edit(i), [['Delete', () => removeItem(i), i.title]]);
     }));
     $('empty').hidden = shown.length > 0;
     $('empty').textContent = q ? 'Nothing matches that search.' : 'Nothing here yet. Add a note or a file.';
@@ -110,6 +118,7 @@
     const data = await callJson('items');
     items = data.items;
     renderItems();
+    await renderIdPage();
     $('passkeys').replaceChildren(...data.passkeys.map((p) =>
       row(p.name, `Added ${date(p.createdAt)}${p.current ? ', used for this session' : ''}`, null,
         data.passkeys.length > 1 && !p.current ? [['Remove', () => removePasskey(p), p.name]] : [])));
@@ -128,17 +137,85 @@
     await refresh();
   }
 
-  async function upload(files) {
+  // ---- ID information ----
+  const isHtml = (i) => /\.html?$/i.test(i.title);
+  const baseName = (path) => {
+    const name = path.split(/[?#]/)[0].split(/[\\/]/).pop();
+    try { return decodeURIComponent(name).toLowerCase(); } catch { return name.toLowerCase(); }
+  };
+  const imageType = (name) => {
+    const ext = name.split('.').pop().toLowerCase();
+    return `image/${{ jpg: 'jpeg', svg: 'svg+xml' }[ext] || ext}`;
+  };
+  const dataUrl = (blob) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+
+  let shownId = '';
+  function clearIdPage() {
+    shownId = '';
+    $('id-page').removeAttribute('srcdoc');
+    $('id-page').hidden = true;
+  }
+
+  // Shows the uploaded HTML in a sandboxed frame, with its images filled in by file name.
+  async function renderIdPage() {
+    const files = items.filter((i) => i.folder === 'id').sort((a, b) => b.updatedAt - a.updatedAt);
+    $('id-files').replaceChildren(...files.map(fileRow));
+    const ready = files.filter((i) => i.ready);
+    const page = ready.find(isHtml);
+    $('id-empty').hidden = !!page;
+    if (!page) return clearIdPage();
+    const version = ready.map((i) => i.id).join();
+    if (!unlocked || !onIdPage() || version === shownId) return;
+    shownId = version;
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetchFile(page)).text(), 'text/html');
+      const images = new Map();
+      for (const i of ready.filter((f) => !isHtml(f))) {
+        images.set(i.title.toLowerCase(), await dataUrl(await fetchFile(i, imageType(i.title))));
+      }
+      const missing = new Set();
+      for (const img of doc.querySelectorAll('img[src]')) {
+        const src = img.getAttribute('src');
+        if (src.startsWith('data:')) continue;
+        const found = images.get(baseName(src));
+        if (found) { img.src = found; img.removeAttribute('srcset'); } else missing.add(baseName(src));
+      }
+      const fill = (css) => css.replace(/url\(\s*(['"]?)(.*?)\1\s*\)/gi, (all, q, path) => {
+        const found = images.get(baseName(path));
+        return found ? `url("${found}")` : all;
+      });
+      for (const s of doc.querySelectorAll('style')) s.textContent = fill(s.textContent);
+      for (const el of doc.querySelectorAll('[style]')) el.setAttribute('style', fill(el.getAttribute('style')));
+      if (!unlocked || shownId !== version) return;
+      $('id-page').srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
+      $('id-page').hidden = false;
+      if (missing.size) say(`The HTML uses images that are not here yet: ${[...missing].join(', ')}`, true);
+    } catch (e) {
+      clearIdPage();
+      say(explain(e), true);
+    }
+  }
+
+  async function upload(files, folder) {
     try {
       for (const file of files) {
         say(`Uploading ${file.name}…`);
-        const f = await callJson('start-file', { name: file.name, size: file.size });
+        const f = await callJson('start-file', { name: file.name, size: file.size, folder });
         for (let n = 0; n < f.chunks; n++) {
           await call('chunk', file.slice(n * f.chunkSize, (n + 1) * f.chunkSize), `&id=${f.id}&n=${n}`);
           lastActive = Date.now();
           say(`Uploading ${file.name}… ${Math.round(((n + 1) / f.chunks) * 100)}%`);
         }
         await call('finish-file', { id: f.id });
+        // On the ID page a file with the same name replaces the old one.
+        if (folder) for (const old of items.filter((i) => i.folder === folder && i.title.toLowerCase() === file.name.toLowerCase())) {
+          await call('delete', { id: old.id });
+        }
       }
       say(files.length === 1 ? 'File added.' : `${files.length} files added.`);
     } catch (e) {
@@ -147,13 +224,17 @@
     if (unlocked) await refresh().catch((e) => say(explain(e), true));
   }
 
-  async function download(item) {
+  async function fetchFile(item, type = 'application/octet-stream') {
     const parts = [];
     for (let n = 0; n < item.chunks; n++) {
       parts.push(await (await call('chunk', undefined, `&id=${item.id}&n=${n}`)).blob());
       lastActive = Date.now();
     }
-    const url = URL.createObjectURL(new Blob(parts, { type: 'application/octet-stream' }));
+    return new Blob(parts, { type });
+  }
+
+  async function download(item) {
+    const url = URL.createObjectURL(await fetchFile(item));
     const a = document.createElement('a');
     a.href = url;
     a.download = item.title;
@@ -202,7 +283,8 @@
   function show(open) {
     unlocked = open;
     $('gate').hidden = open;
-    $('vault').hidden = !open;
+    $('vault').hidden = !open || onIdPage();
+    $('id-view').hidden = !open || !onIdPage();
     $('lock').hidden = !open;
   }
 
@@ -228,6 +310,7 @@
     await refresh();
     $('gate-error').textContent = '';
     show(true);
+    renderIdPage();
   }
 
   async function lock() {
@@ -235,6 +318,8 @@
       try { await request('save-note', { id: editing.id, title: $('title').value, body: $('body').value }); } catch { /* locking matters more than the draft */ }
     }
     items = [];
+    clearIdPage();
+    $('id-files').replaceChildren();
     closeEditor();
     $('search').value = '';
     $('items').replaceChildren();
@@ -268,14 +353,23 @@
 
   $('lock').addEventListener('click', lock);
   $('new-note').addEventListener('click', () => edit(null));
-  $('add-file').addEventListener('click', () => $('file').click());
-  $('file').addEventListener('change', async () => {
-    const files = [...$('file').files];
-    $('file').value = '';
-    if (!files.length) return;
-    $('add-file').disabled = true;
-    await upload(files);
-    $('add-file').disabled = false;
+  for (const [button, input, folder] of [['add-file', 'file'], ['add-id-file', 'id-file', 'id']]) {
+    $(button).addEventListener('click', () => $(input).click());
+    $(input).addEventListener('change', async () => {
+      const files = [...$(input).files];
+      $(input).value = '';
+      if (!files.length) return;
+      $(button).disabled = true;
+      await upload(files, folder);
+      $(button).disabled = false;
+    });
+  }
+  addEventListener('hashchange', () => {
+    if (!unlocked) return;
+    say('');
+    show(true);
+    scrollTo(0, 0);
+    renderIdPage();
   });
   $('search').addEventListener('input', renderItems);
   $('add-passkey').addEventListener('click', () => run($('add-passkey'), async () => {

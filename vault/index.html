@@ -42,6 +42,7 @@
         <input id="file" type="file" multiple hidden>
       </div>
     </div>
+    <p class="pages"><a href="#id-information">ID information</a></p>
     <label class="sr-only" for="search">Search the vault</label>
     <input id="search" type="search" placeholder="Search" autocomplete="off">
     <p id="message" role="status"></p>
@@ -51,6 +52,21 @@
     <h2>Passkeys</h2>
     <ul id="passkeys" class="list"></ul>
     <button id="add-passkey" class="btn" type="button">Add a passkey</button>
+  </section>
+
+  <section id="id-view" hidden>
+    <p class="pages"><a href="#">Back to vault</a></p>
+    <div class="bar">
+      <h1>ID information</h1>
+      <div class="actions">
+        <button id="add-id-file" class="btn primary" type="button">Add HTML and images</button>
+        <input id="id-file" type="file" accept=".html,.htm,image/*" multiple hidden>
+      </div>
+    </div>
+    <p id="id-message" role="status"></p>
+    <iframe id="id-page" title="ID information" sandbox hidden></iframe>
+    <p id="id-empty" class="muted" hidden>Add one HTML file and the images it uses.</p>
+    <ul id="id-files" class="list"></ul>
   </section>
 </main>
 

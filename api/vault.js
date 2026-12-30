@@ -194,10 +194,10 @@ const locked = {
   },
 
   async 'POST start-file'(ctx) {
-    const { name, size } = await ctx.json();
+    const { name, size, folder } = await ctx.json();
     const title = text(name, 255, 'File name');
     if (!Number.isInteger(size) || size < 1 || size > MAX_FILE) fail(400, 'Files must be between 1 byte and 50 MB.');
-    const item = { id: randomUUID(), kind: 'file', title, size, chunks: Math.ceil(size / CHUNK), ready: false, updatedAt: Date.now() };
+    const item = { id: randomUUID(), kind: 'file', folder: folder === 'id' ? 'id' : undefined, title, size, chunks: Math.ceil(size / CHUNK), ready: false, updatedAt: Date.now() };
     await updateState((state) => { state.items.push(item); });
     return { ...item, chunkSize: CHUNK };
   },
@@ -275,7 +275,7 @@ async function handle(req) {
   } catch (e) {
     if (!(e instanceof HttpError)) console.error('vault:', e);
     res = Response.json(
-      { error: e instanceof HttpError ? e.message : 'The vault is not available. Check the function logs in Vercel.' },
+      { error: e instanceof HttpError ? e.message : `The vault is not available (${e.name}). Check the function logs in Vercel.` },
       { status: e.status && e instanceof HttpError ? e.status : 500 },
     );
   }
