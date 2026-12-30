@@ -7,6 +7,11 @@
   let editing = null;
   let unlocked = false;
   let lastActive = Date.now();
+  let editingFiles = false;
+
+  // Keeps every open vault tab in step: locking one locks all, and using one keeps the others open.
+  const tabs = new BroadcastChannel('vault');
+  let lastShared = 0;
 
   async function request(action, body, params = '') {
     const raw = body instanceof Blob;
@@ -154,11 +159,21 @@
     r.readAsDataURL(blob);
   });
 
+  // Fills the window with the uploaded page unless its files are being edited.
+  function layoutIdPage() {
+    const canRead = unlocked && onIdPage() && !$('id-page').hidden;
+    document.body.classList.toggle('reading', canRead && !editingFiles);
+    $('edit-id').hidden = !canRead;
+    $('edit-id').textContent = editingFiles ? 'View page' : 'Edit files';
+    document.title = unlocked && onIdPage() ? 'ID information' : 'Vault — Anano Kutchava';
+  }
+
   let shownId = '';
   function clearIdPage() {
     shownId = '';
     $('id-page').removeAttribute('srcdoc');
     $('id-page').hidden = true;
+    layoutIdPage();
   }
 
   // Shows the uploaded HTML in a sandboxed frame, with its images filled in by file name.
@@ -194,6 +209,7 @@
       if (!unlocked || shownId !== version) return;
       $('id-page').srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
       $('id-page').hidden = false;
+      layoutIdPage();
       if (missing.size) say(`The HTML uses images that are not here yet: ${[...missing].join(', ')}`, true);
     } catch (e) {
       clearIdPage();
@@ -285,6 +301,7 @@
     $('gate').hidden = open;
     $('vault').hidden = !open || onIdPage();
     $('id-view').hidden = !open || !onIdPage();
+    layoutIdPage();
     $('lock').hidden = !open;
   }
 
@@ -313,11 +330,17 @@
     renderIdPage();
   }
 
-  async function lock() {
+  async function lock(fromOtherTab = false) {
+    if (!fromOtherTab) {
+      tabs.postMessage('lock');
+      // Gives other tabs a moment to send an unsaved note before the session ends.
+      await new Promise((r) => setTimeout(r, 200));
+    }
     if (changed()) {
       try { await request('save-note', { id: editing.id, title: $('title').value, body: $('body').value }); } catch { /* locking matters more than the draft */ }
     }
     items = [];
+    editingFiles = false;
     clearIdPage();
     $('id-files').replaceChildren();
     closeEditor();
@@ -351,7 +374,12 @@
     button.disabled = false;
   });
 
-  $('lock').addEventListener('click', lock);
+  $('lock').addEventListener('click', () => lock());
+  $('edit-id').addEventListener('click', () => { editingFiles = !editingFiles; layoutIdPage(); });
+  tabs.addEventListener('message', (e) => {
+    if (e.data === 'active') lastActive = Date.now();
+    if (e.data === 'lock' && unlocked) lock(true);
+  });
   $('new-note').addEventListener('click', () => edit(null));
   for (const [button, input, folder] of [['add-file', 'file'], ['add-id-file', 'id-file', 'id']]) {
     $(button).addEventListener('click', () => $(input).click());
@@ -382,7 +410,11 @@
   setInterval(idleCheck, 15_000);
   document.addEventListener('visibilitychange', idleCheck);
   for (const type of ['pointerdown', 'keydown', 'scroll']) {
-    addEventListener(type, () => { idleCheck(); lastActive = Date.now(); }, { passive: true, capture: true });
+    addEventListener(type, () => {
+      idleCheck();
+      lastActive = Date.now();
+      if (unlocked && lastActive - lastShared > 5000) { lastShared = lastActive; tabs.postMessage('active'); }
+    }, { passive: true, capture: true });
   }
   addEventListener('beforeunload', (e) => { if (changed()) e.preventDefault(); });
   // The back button can restore an unlocked page from memory.
