@@ -164,6 +164,27 @@
     $('view-id').hidden = $('id-page').hidden;
     document.body.classList.toggle('reading', unlocked && onIdPage() && !editingFiles() && !$('id-page').hidden);
     document.title = unlocked && onIdPage() ? 'ID information' : 'Vault — Anano Kutchava';
+    fitIdPage();
+  }
+
+  // Makes the frame as tall as its content, so the whole page scrolls like a normal website and
+  // runs underneath the phone browser's toolbar. The surroundings take the page's own colour.
+  // The frame may be read from here, but its sandbox still stops scripts from running in it.
+  function fitIdPage() {
+    const frame = $('id-page');
+    const doc = frame.contentDocument;
+    const reading = document.body.classList.contains('reading') && doc?.body;
+    let color = '';
+    if (reading) {
+      frame.style.height = '';
+      const height = doc.documentElement.scrollHeight;
+      if (height > frame.clientHeight) frame.style.height = `${height}px`;
+      color = [doc.body, doc.documentElement].map((el) => getComputedStyle(el).backgroundColor)
+        .find((c) => c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)') || '#fff';
+    }
+    document.documentElement.style.background = color;
+    document.body.style.background = color;
+    document.querySelector('meta[name=theme-color]').content = color || '#E7E7EA';
   }
 
   let shownId = '';
@@ -171,6 +192,7 @@
   function setIdPage(html) {
     const frame = $('id-page').cloneNode(false);
     frame.hidden = !html;
+    frame.addEventListener('load', fitIdPage);
     if (html) frame.srcdoc = html; else frame.removeAttribute('srcdoc');
     $('id-page').replaceWith(frame);
     layoutIdPage();
@@ -409,6 +431,12 @@
     say('Passkey added.');
     await refresh();
   }));
+
+  let fittedWidth = innerWidth;
+  addEventListener('resize', () => {
+    // Phones also fire this when the toolbar slides away; only a new width changes the layout.
+    if (innerWidth !== fittedWidth) { fittedWidth = innerWidth; fitIdPage(); }
+  });
 
   const idleCheck = () => { if (unlocked && Date.now() - lastActive > IDLE) lock(); };
   setInterval(idleCheck, 15_000);

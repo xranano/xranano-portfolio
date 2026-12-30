@@ -48,7 +48,7 @@ textarea { resize: vertical; }
 #id-view h1 { font-size: clamp(44px, 7vw, 80px); }
 #id-message { margin-bottom: 14px; }
 .pages .minor { margin-left: 18px; color: var(--muted); font-weight: 500; }
-.reading { height: 100dvh; overflow: hidden; }
+.reading { min-height: 100lvh; }
 .reading .top { display: none; }
 .reading main { max-width: none; min-height: 0; padding: 0; }
 .reading #id-view { flex: 1; min-height: 0; }
@@ -56,7 +56,7 @@ textarea { resize: vertical; }
 .reading #id-view:not([hidden]) { display: flex; flex-direction: column; }
 .reading #id-message.error { margin: 0; padding: 8px clamp(16px, 4vw, 48px); }
 #id-page { display: none; }
-.reading #id-page { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+.reading #id-page { display: block; flex: none; width: 100%; height: 100lvh; border: 0; }
 .list { list-style: none; margin: 12px 0 16px; padding: 0; }
 .list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #C6C6CC; padding: 6px 0; }
 .item { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
