@@ -237,6 +237,8 @@ img { display: block; max-width: 100%; }
 .btn-primary { background: var(--accent); border-color: var(--accent); }
 .btn-primary:hover { background: #fff; color: var(--ink); }
 .contact-foot small { font-size: 13px; color: #A8A8B0; }
+.vault-link { color: inherit; }
+.vault-link:hover { color: var(--paper); }
 
 /* ============ HUD ============ */
 .progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 10; background: rgba(20,20,20,.08); }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault — Anano Kutchava</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E7E7EA">
+<link rel="icon" type="image/x-icon" href="/imgs/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vault/vault.css">
+<script src="/vault/simplewebauthn.js" defer></script>
+<script src="/vault/vault.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a href="/">Anano Kutchava</a>
+  <button id="lock" class="btn quiet" type="button" hidden>Lock</button>
+</header>
+
+<main>
+  <section id="gate" class="gate">
+    <h1>Vault</h1>
+    <p id="gate-text">Checking…</p>
+    <button id="unlock" class="btn primary" type="button" hidden>Unlock with passkey</button>
+    <form id="setup" hidden>
+      <label for="code">Setup code</label>
+      <input id="code" type="password" autocomplete="off" required>
+      <button class="btn primary" type="submit">Create passkey</button>
+    </form>
+    <p id="gate-error" class="error" role="alert"></p>
+  </section>
+
+  <section id="vault" hidden>
+    <div class="bar">
+      <h1>Vault</h1>
+      <div class="actions">
+        <button id="new-note" class="btn primary" type="button">New note</button>
+        <button id="add-file" class="btn" type="button">Add files</button>
+        <input id="file" type="file" multiple hidden>
+      </div>
+    </div>
+    <label class="sr-only" for="search">Search the vault</label>
+    <input id="search" type="search" placeholder="Search" autocomplete="off">
+    <p id="message" role="status"></p>
+    <ul id="items" class="list"></ul>
+    <p id="empty" class="muted" hidden></p>
+
+    <h2>Passkeys</h2>
+    <ul id="passkeys" class="list"></ul>
+    <button id="add-passkey" class="btn" type="button">Add a passkey</button>
+  </section>
+</main>
+
+<dialog id="editor" aria-label="Note">
+  <form id="note">
+    <label for="title">Title</label>
+    <input id="title" maxlength="200" autocomplete="off">
+    <label for="body">Note</label>
+    <textarea id="body" rows="14" maxlength="200000" spellcheck="false"></textarea>
+    <p id="note-error" class="error" role="alert"></p>
+    <div class="actions">
+      <button class="btn primary" type="submit">Save</button>
+      <button id="cancel" class="btn" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
