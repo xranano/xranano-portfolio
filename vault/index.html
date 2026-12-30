@@ -17,10 +17,7 @@
 <body>
 <header class="top">
   <a href="/">Anano Kutchava</a>
-  <div class="top-actions">
-    <button id="edit-id" class="btn quiet" type="button" hidden>Edit files</button>
-    <button id="lock" class="btn quiet" type="button" hidden>Lock</button>
-  </div>
+  <button id="lock" class="btn quiet" type="button" hidden>Lock</button>
 </header>
 
 <main>
@@ -45,7 +42,7 @@
         <input id="file" type="file" multiple hidden>
       </div>
     </div>
-    <p class="pages"><a href="/vault#id-information" target="_blank" rel="noopener">ID information<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <p class="pages"><a href="#id-information">ID information</a> <a class="minor" href="#id-files">Edit files</a></p>
     <label class="sr-only" for="search">Search the vault</label>
     <input id="search" type="search" placeholder="Search" autocomplete="off">
     <p id="message" role="status"></p>
@@ -69,7 +66,7 @@
     <p id="id-message" role="status"></p>
     <iframe id="id-page" title="ID information" sandbox hidden></iframe>
     <p id="id-empty" class="muted" hidden>Add one HTML file and the images it uses.</p>
-    <ul id="id-files" class="list"></ul>
+    <ul id="id-list" class="list"></ul>
   </section>
 </main>
 

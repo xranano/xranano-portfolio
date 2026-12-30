@@ -7,7 +7,6 @@
   let editing = null;
   let unlocked = false;
   let lastActive = Date.now();
-  let editingFiles = false;
 
   // Keeps every open vault tab in step: locking one locks all, and using one keeps the others open.
   const tabs = new BroadcastChannel('vault');
@@ -60,7 +59,8 @@
     await request('register-verify', { response, name: deviceName() });
   }
 
-  const onIdPage = () => location.hash === '#id-information';
+  const editingFiles = () => location.hash === '#id-files';
+  const onIdPage = () => editingFiles() || location.hash === '#id-information';
   const say = (text, isError = false) => {
     for (const id of ['message', 'id-message']) {
       $(id).textContent = text;
@@ -161,25 +161,28 @@
 
   // Fills the window with the uploaded page unless its files are being edited.
   function layoutIdPage() {
-    const canRead = unlocked && onIdPage() && !$('id-page').hidden;
-    document.body.classList.toggle('reading', canRead && !editingFiles);
-    $('edit-id').hidden = !canRead;
-    $('edit-id').textContent = editingFiles ? 'View page' : 'Edit files';
+    document.body.classList.toggle('reading', unlocked && onIdPage() && !editingFiles() && !$('id-page').hidden);
     document.title = unlocked && onIdPage() ? 'ID information' : 'Vault — Anano Kutchava';
   }
 
   let shownId = '';
+  // A new frame each time: changing an existing one adds a history step and breaks the back arrow.
+  function setIdPage(html) {
+    const frame = $('id-page').cloneNode(false);
+    frame.hidden = !html;
+    if (html) frame.srcdoc = html; else frame.removeAttribute('srcdoc');
+    $('id-page').replaceWith(frame);
+    layoutIdPage();
+  }
   function clearIdPage() {
     shownId = '';
-    $('id-page').removeAttribute('srcdoc');
-    $('id-page').hidden = true;
-    layoutIdPage();
+    setIdPage('');
   }
 
   // Shows the uploaded HTML in a sandboxed frame, with its images filled in by file name.
   async function renderIdPage() {
     const files = items.filter((i) => i.folder === 'id').sort((a, b) => b.updatedAt - a.updatedAt);
-    $('id-files').replaceChildren(...files.map(fileRow));
+    $('id-list').replaceChildren(...files.map(fileRow));
     const ready = files.filter((i) => i.ready);
     const page = ready.find(isHtml);
     $('id-empty').hidden = !!page;
@@ -207,9 +210,7 @@
       for (const s of doc.querySelectorAll('style')) s.textContent = fill(s.textContent);
       for (const el of doc.querySelectorAll('[style]')) el.setAttribute('style', fill(el.getAttribute('style')));
       if (!unlocked || shownId !== version) return;
-      $('id-page').srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
-      $('id-page').hidden = false;
-      layoutIdPage();
+      setIdPage('<!doctype html>' + doc.documentElement.outerHTML);
       if (missing.size) say(`The HTML uses images that are not here yet: ${[...missing].join(', ')}`, true);
     } catch (e) {
       clearIdPage();
@@ -340,9 +341,8 @@
       try { await request('save-note', { id: editing.id, title: $('title').value, body: $('body').value }); } catch { /* locking matters more than the draft */ }
     }
     items = [];
-    editingFiles = false;
     clearIdPage();
-    $('id-files').replaceChildren();
+    $('id-list').replaceChildren();
     closeEditor();
     $('search').value = '';
     $('items').replaceChildren();
@@ -375,7 +375,6 @@
   });
 
   $('lock').addEventListener('click', () => lock());
-  $('edit-id').addEventListener('click', () => { editingFiles = !editingFiles; layoutIdPage(); });
   tabs.addEventListener('message', (e) => {
     if (e.data === 'active') lastActive = Date.now();
     if (e.data === 'lock' && unlocked) lock(true);
