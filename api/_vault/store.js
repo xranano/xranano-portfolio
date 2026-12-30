@@ -1,4 +1,4 @@
-import { BlobPreconditionFailedError, del, get, put } from '@vercel/blob';
+import { BlobNotFoundError, BlobPreconditionFailedError, del, get, head, put } from '@vercel/blob';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -7,13 +7,22 @@ import { decrypt, encrypt } from './crypto.js';
 const STATE = 'vault/state';
 const EMPTY = { passkeys: [], items: [], usedCodes: [], usedChallenges: [] };
 
-class Conflict extends Error {}
+class Conflict extends Error { name = 'StorageConflict'; }
 
 const blobStore = {
   async read(path) {
+    // The download's own ETag can be weakened in transit (W/"…") and then never matches on write.
+    // Asking for it first is safe: if the data changes in between, the write is refused and retried.
+    let etag;
+    try {
+      ({ etag } = await head(path));
+    } catch (e) {
+      if (e instanceof BlobNotFoundError) return null;
+      throw e;
+    }
     const r = await get(path, { access: 'private', useCache: false });
-    if (!r) return null;
-    return { data: Buffer.from(await new Response(r.stream).arrayBuffer()), etag: r.blob.etag };
+    if (!r) throw new Error('Stored data could not be read');
+    return { data: Buffer.from(await new Response(r.stream).arrayBuffer()), etag };
   },
   async write(path, data, etag) {
     const opts = { access: 'private', contentType: 'application/octet-stream', addRandomSuffix: false };
@@ -74,7 +83,7 @@ export async function updateState(change) {
       await new Promise((r) => setTimeout(r, 40 * 2 ** attempt * (1 + Math.random())));
     }
   }
-  throw new Error('Could not save: too many simultaneous changes');
+  throw new Conflict('Could not save: the stored version never matched');
 }
 
 const chunkPath = (id, n) => `vault/files/${id}/${n}`;
