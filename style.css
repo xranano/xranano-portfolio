@@ -203,7 +203,7 @@ img { display: block; max-width: 100%; }
 
 /* ============ 6 · Experience ============ */
 .big-h { font-size: clamp(56px, 8vw, 128px); line-height: .88; margin: 0 0 16px; }
-.job { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.job { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .job-when { flex: 0 0 140px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); padding-top: 8px; }
 .job-body { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; }
 .job-title { font-family: var(--display); font-size: 30px; line-height: 1; text-transform: uppercase; }
@@ -355,7 +355,7 @@ img { display: block; max-width: 100%; }
   .edu-k { font-size: 10px; }
   .edu-v { font-size: 14px; line-height: 1.45; }
   .skill-group { flex-direction: row; gap: 10px; align-items: baseline; }
-  .skill-k { flex: 0 0 64px; font-size: 10px; }
+  .skill-k { flex: 0 0 74px; font-size: 10px; }
   .skills { display: block; font-size: 13px; line-height: 1.5; color: var(--body); }
   .skills span { display: inline; border: 0; padding: 0; font-size: inherit; font-weight: 400; }
   .skills span.t-long { display: none; }
